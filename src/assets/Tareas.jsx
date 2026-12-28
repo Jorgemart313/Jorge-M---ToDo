@@ -9,7 +9,7 @@ const tareas = [
   { id: 4, nombre: "Llevar el auto al taller", hecha: false },
   {
     id: 5,
-    nombre: "enviar por moto bolt los pedidos de la tienda",
+    nombre: "enviar p or moto bolt los pedidos de la tienda",
     hecha: false,
   },
 ];

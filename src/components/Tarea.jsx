@@ -11,6 +11,9 @@ const Tarea = ({ nombre, hecha, id, onBorrar, onToggle }) => {
         }}
       ></input>{" "}
       <Link to={`/tareas/${id}`}>{nombre}</Link>
+      <Link className="editar" to={`/tareas/${id}/editar`}>
+        Editar
+      </Link>
       <button
         className="borrar"
         onClick={() => {

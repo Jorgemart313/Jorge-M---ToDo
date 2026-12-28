@@ -223,3 +223,99 @@ p + a {
 p + a::before {
   content: "‹ ";
 }
+
+/* Menú: control segmentado estilo Apple */
+nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--tarjeta);
+  border-radius: 12px;
+}
+
+nav a {
+  flex: 1;
+  padding: 7px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--suave);
+  text-decoration: none;
+  border-radius: 9px;
+}
+
+nav a:hover {
+  color: var(--texto);
+}
+
+nav a[aria-current="page"] {
+  color: var(--texto);
+  background: var(--campo);
+}
+
+/* Saludo del usuario elegido */
+.TarjetaUsuario {
+  margin: -10px 0 16px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--suave);
+  background: transparent;
+}
+
+/* Botón "Cambiar" de la lista de usuarios: píldora a la derecha */
+li button:not(.borrar) {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 5px 12px;
+  font-size: 14px;
+  color: #ffffff;
+  background: var(--azul);
+  border-radius: 999px;
+}
+
+/* "Editar": a la izquierda de Borrar. Al ser "absolute", .hecha no lo tacha */
+li:has(.editar) {
+  padding-right: 160px;
+}
+
+li a.editar {
+  position: absolute;
+  right: 84px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  font-weight: 600;
+  color: var(--azul);
+  text-decoration: none;
+}
+
+/* Título de la página de editar */
+h2 {
+  margin: 8px 0 12px;
+  text-align: center;
+  font-size: 22px;
+}
+
+/* Formulario con detalle: todo en columna */
+form:has(textarea) {
+  flex-direction: column;
+}
+
+form:has(textarea) input {
+  flex: none;
+}
+
+textarea {
+  min-height: 80px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  resize: vertical;
+}

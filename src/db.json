@@ -1,0 +1,69 @@
+{
+  "tareas": [
+    {
+      "id": "2",
+      "nombre": "limpiar la pieza",
+      "hecha": true,
+      "usuarioId": "3"
+    },
+    {
+      "id": "3",
+      "nombre": "Preparar la cena",
+      "hecha": false,
+      "usuarioId": "1"
+    },
+    {
+      "id": "4",
+      "nombre": "Llevar el auto al taller",
+      "hecha": true,
+      "usuarioId": "2"
+    },
+    {
+      "nombre": "hola",
+      "hecha": false,
+      "id": "CxfjQuWBi9Y",
+      "usuarioId": "3"
+    },
+    {
+      "nombre": "probando",
+      "hecha": false,
+      "id": "O99yEPTZ5MY",
+      "usuarioId": "2"
+    },
+    {
+      "nombre": "PROBANDO BRO chill",
+      "hecha": false,
+      "id": "upLEH6sf8Hw",
+      "usuarioId": "3"
+    },
+    {
+      "nombre": "Inicia Sesion con un Usuario :)",
+      "hecha": false,
+      "id": "iyZXYyayjaQ"
+    },
+    {
+      "nombre": "arreglar el useState de usuarios",
+      "hecha": true,
+      "usuarioId": "1",
+      "id": "hplrC6o-agY"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre": "Fulanito Pérez",
+      "email": "fulanito@example.com"
+    },
+    {
+      "id": "2",
+      "nombre": "Menganita Gómez",
+      "email": "menganita@example.com"
+    },
+    {
+      "id": "3",
+      "nombre": "Zutano López",
+      "email": "zutano@example.com"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

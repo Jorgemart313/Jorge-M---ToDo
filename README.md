@@ -1,16 +1,60 @@
-# React + Vite
+# To-Do con React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lista de tareas por usuario, con React, React Router, axios y una API simulada con json-server.
 
-Currently, two official plugins are available:
+## Cómo correrlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Necesitas Node 24. En la carpeta del proyecto:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Se usan **dos terminales**.
 
-## Expanding the ESLint configuration
+Terminal 1, la API (puerto 3001):
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npx json-server src/db.json --port 3001
+```
+
+Terminal 2, la app:
+
+```bash
+npm run dev
+```
+
+Abre http://localhost:5173
+
+Se usa json-server 1.0 beta (en clase se mencionó la 0.17.4). Los `id` son texto.
+
+## Uso
+
+1. En **Usuarios**, elige una persona con "Cambiar".
+2. En **Inicio** verás solo sus tareas. Puedes crear, marcar como hecha, ver el detalle, editar y borrar.
+
+Al recargar la página se olvida el usuario elegido.
+
+## Token de prueba
+
+Para ver el header `Authorization` en Network, escribe en la consola del navegador y recarga:
+
+```js
+localStorage.setItem("token", "demo");
+```
+
+## Carpetas
+
+- `src/api/`: cliente de axios (con los dos interceptores) y funciones de la API.
+- `src/hooks/`: `useTareas` y `useUsuarios`.
+- `src/components/`: lista, tarea y formulario.
+- `src/pages/`: detalle, editar y usuarios.
+
+## Despliegue
+
+La versión desplegada no carga datos: la API solo corre en local.
+https://jorgem-todo.vercel.app/
+
+## Uso de IA
+
+Usé Claude code para que me explicara los conceptos y revisara mi código. El CSS, parte de este README
