@@ -1,0 +1,225 @@
+/* To-Do: estilo Apple, modo oscuro */
+
+:root {
+  --fondo: #000000;
+  --tarjeta: #1c1c1e;
+  --campo: #2c2c2e;
+  --linea: #38383a;
+  --texto: #f5f5f7;
+  --suave: #8e8e93;
+  --azul: #0a84ff;
+  --verde: #30d158;
+  --rojo: #ff453a;
+
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
+    sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Columna estrecha tipo celular, centrada */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+#root {
+  width: min(390px, 100%);
+}
+
+h1 {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* La lista es una tarjeta */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--tarjeta);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  transition: background 0.15s;
+}
+
+li + li {
+  border-top: 1px solid var(--linea);
+}
+
+li:hover {
+  background: var(--campo);
+}
+
+/* Paso 4: clase para las tareas hechas */
+.hecha {
+  color: var(--suave);
+  text-decoration: line-through;
+}
+
+/* Para "Sin tareas" */
+p {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--suave);
+  background: var(--tarjeta);
+  border-radius: 14px;
+}
+
+/* Mensaje de error del formulario */
+.error {
+  margin: 0 0 8px;
+  padding: 0 4px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--rojo);
+  background: transparent;
+}
+
+/* Día 2: checkbox redondo, campo de texto y botones */
+input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--suave);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+input[type="checkbox"]:checked {
+  background: var(--azul);
+  border-color: var(--azul);
+}
+
+/* La palomita se dibuja con bordes: asi no la tacha .hecha */
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 5px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+input:not([type="checkbox"]) {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+button {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--azul);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+/* Botón de borrar: pegado a la derecha. Al ser "absolute", .hecha no lo tacha */
+li {
+  position: relative;
+  padding-right: 96px;
+}
+
+.borrar {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  color: var(--rojo);
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Enlaces: el nombre de la tarea se ve como texto normal */
+li a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+li a:hover {
+  color: var(--azul);
+}
+
+/* Página de detalle: título y texto en una sola tarjeta */
+.NombredeTarea {
+  padding: 20px 20px 12px;
+  text-align: left;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--texto);
+  border-radius: 14px 14px 0 0;
+}
+
+.Detalle {
+  padding: 16px 20px 20px;
+  text-align: left;
+  border-top: 1px solid var(--linea);
+  border-radius: 0 0 14px 14px;
+}
+
+/* El enlace "Volver" */
+p + a {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--azul);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+p + a::before {
+  content: "‹ ";
+}
