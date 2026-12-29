@@ -4,14 +4,14 @@ import { useNavigate } from "react-router-dom";
 
 export const Editar = ({ tareas, onEditar }) => {
   const { id } = useParams();
-  const tarea = tareas.find((tare) => tare.id === id);
+  const tarea = tareas.find((t) => t.id === Number(id));
   const [texto, setTexto] = useState(tarea?.nombre ?? "");
   const navigate = useNavigate();
 
   const guardar = (evento) => {
     evento.preventDefault();
-    if (!texto.trim());
-    onEditar(id, texto.trim());
+    if (!texto.trim()) return;
+    onEditar(Number(id), texto.trim());
     navigate("/");
   };
 

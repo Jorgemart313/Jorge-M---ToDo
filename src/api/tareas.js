@@ -4,7 +4,9 @@ import { api } from "./cliente";
 export const listar = () => api.get("/tareas").then((r) => r.data);
 
 export const crear = (nombre, usuarioId) =>
-  api.post("/tareas", { nombre, hecha: false, usuarioId }).then((r) => r.data);
+  api
+    .post("/tareas", { id: Date.now(), nombre, hecha: false, usuarioId })
+    .then((r) => r.data);
 
 export const actualizar = (id, cambios) =>
   api.patch(`/tareas/${id}`, cambios).then((r) => r.data);

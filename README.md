@@ -1,32 +1,27 @@
 # To-Do con React
 
-Lista de tareas por usuario, con React, React Router, axios y una API simulada con json-server.
+Lista de tareas por usuario, con React, React Router, axios y una API propia en Spring Boot (repositorio `todo-api`).
 
 ## Cómo correrlo
 
-Necesitas Node 24. En la carpeta del proyecto:
+Necesitas Node 24 y la API `todo-api` corriendo en el puerto 8080.
+
+Terminal 1, en la carpeta de `todo-api`:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Terminal 2, en esta carpeta:
 
 ```bash
 npm install
-```
-
-Se usan **dos terminales**.
-
-Terminal 1, la API (puerto 3001):
-
-```bash
-npx json-server src/db.json --port 3001
-```
-
-Terminal 2, la app:
-
-```bash
 npm run dev
 ```
 
 Abre http://localhost:5173
 
-Se usa json-server 1.0 beta (en clase se mencionó la 0.17.4). Los `id` son texto.
+Las tareas se guardan en memoria: al reiniciar la API, la lista vuelve a empezar vacía. `src/db.json` es de la versión anterior (con json-server) y ya no se usa.
 
 ## Uso
 

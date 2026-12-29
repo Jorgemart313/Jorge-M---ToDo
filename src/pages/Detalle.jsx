@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 
 const DetalleTarea = ({ tareas }) => {
   const { id } = useParams();
-  const tarea = tareas.find((t) => t.id === id);
+  const tarea = tareas.find((t) => t.id === Number(id));
   if (!tarea) return <p>No Existe</p>;
 
   return (
