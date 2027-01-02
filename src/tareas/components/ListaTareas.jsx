@@ -1,6 +1,6 @@
-import Tarea from "./Tarea";
+import { Tarea } from "./Tarea";
 
-const ListaDeTareas = ({ tareas, onBorrar, onToggle }) => {
+export const ListaTareas = ({ tareas, onBorrar, onToggle }) => {
   if (tareas.length === 0) {
     return <p>Sin Tareas</p>;
   }
@@ -21,5 +21,3 @@ const ListaDeTareas = ({ tareas, onBorrar, onToggle }) => {
     </div>
   );
 };
-
-export default ListaDeTareas;

@@ -319,3 +319,19 @@ textarea {
   border-radius: 12px;
   resize: vertical;
 }
+
+/* Filtros: Todas, Pendientes, Hechas */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filtros button {
+  background: var(--tarjeta);
+}
+
+.filtros button.activo {
+  background: var(--azul);
+}

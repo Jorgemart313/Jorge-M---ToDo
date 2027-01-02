@@ -1,24 +1,29 @@
 import { useState } from "react";
 
-const NuevaTarea = ({ onAgregar }) => {
+export const NuevaTarea = ({ onAgregar }) => {
   const [texto, setTexto] = useState("");
   const [error, setError] = useState("");
 
-  const enviar = (evento) => {
+  const handleSubmit = async (evento) => {
     evento.preventDefault();
     const limpio = texto.trim();
     if (!limpio) return setError("Es obligatorio");
     if (limpio.length > 100) return setError("Maximo de 100 caracteres");
     setError("");
-    onAgregar(limpio);
-    setTexto("");
+
+    try {
+      await onAgregar(limpio);
+      setTexto("");
+    } catch (e) {
+      setError(e.response?.data?.error ?? "No se pudo guardar la tarea");
+    }
   };
 
   return (
     <div>
       {error && <p className="error">{error}</p>}
 
-      <form onSubmit={enviar}>
+      <form onSubmit={handleSubmit}>
         <input
           value={texto}
           onChange={(evento) => setTexto(evento.target.value)}
@@ -28,5 +33,3 @@ const NuevaTarea = ({ onAgregar }) => {
     </div>
   );
 };
-
-export default NuevaTarea;

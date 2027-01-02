@@ -1,12 +1,12 @@
 import axios from "axios";
 
-export const api = axios.create({
+export const todoApi = axios.create({
   baseURL: "http://localhost:8080",
   timeout: 5000,
 });
 
 //! simulacion de backend
-api.interceptors.request.use((config) => {
+todoApi.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -15,7 +15,7 @@ api.interceptors.request.use((config) => {
 });
 
 //! Manejo de errores
-api.interceptors.response.use(
+todoApi.interceptors.response.use(
   (res) => res,
   (error) => {
     const status = error.response?.status;

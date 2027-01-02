@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const Tarea = ({ nombre, hecha, id, onBorrar, onToggle }) => {
+export const Tarea = ({ nombre, hecha, id, onBorrar, onToggle }) => {
   return (
     <li className={hecha ? "hecha" : ""}>
       <input
@@ -25,5 +25,3 @@ const Tarea = ({ nombre, hecha, id, onBorrar, onToggle }) => {
     </li>
   );
 };
-
-export default Tarea;

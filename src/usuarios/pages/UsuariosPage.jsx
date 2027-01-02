@@ -1,6 +1,8 @@
+import { useOutletContext } from "react-router-dom";
 import { useUsuarios } from "../hooks/useUsuarios";
 
-const Usuarios = ({ onElegir }) => {
+export const UsuariosPage = () => {
+  const { setUsuario } = useOutletContext();
   const { usuarios, cargando, error } = useUsuarios();
 
   if (cargando) return <p>Cargandoooo...</p>;
@@ -13,7 +15,7 @@ const Usuarios = ({ onElegir }) => {
           {usuario.nombre} ({usuario.email})
           <button
             onClick={() => {
-              onElegir(usuario);
+              setUsuario(usuario);
             }}
           >
             Usar
@@ -23,5 +25,3 @@ const Usuarios = ({ onElegir }) => {
     </ul>
   );
 };
-
-export default Usuarios;

@@ -1,24 +1,24 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
+import { useTareaDeURL } from "../../hooks/useTareaDeURL";
 
-export const Editar = ({ tareas, onEditar }) => {
-  const { id } = useParams();
-  const tarea = tareas.find((t) => t.id === Number(id));
+export const EditarPage = () => {
+  const { tareas, handleEditar } = useOutletContext();
+  const { id, tarea } = useTareaDeURL(tareas);
   const [texto, setTexto] = useState(tarea?.nombre ?? "");
   const navigate = useNavigate();
 
-  const guardar = (evento) => {
+  const handleSubmit = (evento) => {
     evento.preventDefault();
     if (!texto.trim()) return;
-    onEditar(Number(id), texto.trim());
+    handleEditar(id, texto.trim());
     navigate("/");
   };
 
   return (
     <div>
       <h2>Edita tu tarea</h2>
-      <form onSubmit={guardar}>
+      <form onSubmit={handleSubmit}>
         <input
           value={texto}
           onChange={(evento) => setTexto(evento.target.value)}

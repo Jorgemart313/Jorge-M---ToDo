@@ -21,7 +21,7 @@ npm run dev
 
 Abre http://localhost:5173
 
-Las tareas se guardan en memoria: al reiniciar la API, la lista vuelve a empezar vacía. `src/db.json` es de la versión anterior (con json-server) y ya no se usa.
+Las tareas se guardan en memoria: al reiniciar la API, la lista vuelve a empezar vacía. `sinUso/db.json` es de la versión anterior (con json-server) y ya no se usa.
 
 ## Uso
 
@@ -40,10 +40,15 @@ localStorage.setItem("token", "demo");
 
 ## Carpetas
 
-- `src/api/`: cliente de axios (con los dos interceptores) y funciones de la API.
-- `src/hooks/`: `useTareas` y `useUsuarios`.
-- `src/components/`: lista, tarea y formulario.
-- `src/pages/`: detalle, editar y usuarios.
+Ordenado por tema (feature):
+
+- `src/App.jsx`: solo carga el router.
+- `src/router/`: todas las rutas.
+- `src/tareas/`: `actions` (llamadas a la API), `components`, `hooks` y `pages`.
+- `src/usuarios/`: `actions`, `hooks` y `pages`.
+- `src/shared/`: lo que usan todos: cliente de axios, encabezado, menú, layout y `useCargar`.
+
+`@` es un atajo a `src` (está en `vite.config.js` y `jsconfig.json`).
 
 ## Despliegue
 
@@ -52,4 +57,6 @@ https://jorgem-todo.vercel.app/
 
 ## Uso de IA
 
-Usé Claude code para que me explicara los conceptos y revisara mi código. El CSS, parte de este README
+Usé Claude Code para que me explicara los conceptos y revisara mi código.
+
+También hizo directamente: el CSS, parte de este README, la organización del código (carpetas, hooks y componentes) y los filtros Todas / Pendientes / Hechas en la API
